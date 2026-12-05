@@ -1,0 +1,19 @@
+{
+  "node": "n8n-nodes-taskade.taskadeTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Productivity"],
+  "alias": ["task", "project", "comment", "webhook", "due date"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://github.com/taskade/n8n-nodes-taskade#credentials"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/taskade/n8n-nodes-taskade#trigger"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "node": "n8n-nodes-taskade.taskade",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Productivity"],
+  "alias": ["task", "todo", "project", "workspace", "folder", "agent", "ai", "checklist", "kanban"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://github.com/taskade/n8n-nodes-taskade#credentials"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/taskade/n8n-nodes-taskade#readme"
+      }
+    ]
+  }
+}

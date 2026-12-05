@@ -1,0 +1,71 @@
+{
+  "name": "n8n-nodes-taskade",
+  "version": "1.0.3",
+  "description": "Official Taskade node for n8n: tasks, projects, workspaces, folders, AI agents, and signed instant triggers on the Taskade Public API v2",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "taskade",
+    "tasks",
+    "projects",
+    "ai-agents",
+    "project-management",
+    "productivity",
+    "workflow-automation"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/taskade/n8n-nodes-taskade#readme",
+  "bugs": {
+    "url": "https://github.com/taskade/n8n-nodes-taskade/issues"
+  },
+  "author": {
+    "name": "Taskade",
+    "email": "support@taskade.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taskade/n8n-nodes-taskade.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "scan": "npx --yes @n8n/scan-community-package@1.5.0 .",
+    "test": "vitest run",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/TaskadeApi.credentials.js",
+      "dist/credentials/TaskadeOAuth2Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Taskade/Taskade.node.js",
+      "dist/nodes/TaskadeTrigger/TaskadeTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.57.4",
+    "eslint": "9.29.0",
+    "n8n-workflow": "2.49.1",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
