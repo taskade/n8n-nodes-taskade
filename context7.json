@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Taskade node for n8n",
+  "description": "Official Taskade community node for n8n that creates and updates Taskade tasks and projects, prompts Taskade AI agents, and starts n8n workflows from Taskade events.",
+  "excludeFolders": ["nodes", "credentials", "icons", "test", "dist", "node_modules", ".github"],
+  "excludeFiles": ["CHANGELOG.md", "LICENSE"],
+  "rules": [
+    "On self-hosted n8n, install the community node n8n-nodes-taskade under Settings > Community Nodes > Install.",
+    "The Taskade Trigger node needs the Taskade Pro plan or higher, and an n8n address on HTTPS. On other plans, the activation fails with HTTP 402.",
+    "The node takes a personal access token (credential Taskade API) or OAuth2 (credential Taskade OAuth2 API). Select one in the Authentication field.",
+    "An n8n AI Agent can call the Taskade node as a tool."
+  ]
+}
