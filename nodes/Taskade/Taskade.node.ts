@@ -79,6 +79,9 @@ export function toTaskadeDate(
   return { date, time, timezone };
 }
 
+/** The next step that the two date checks of Set Date show. */
+const DATE_HELP = 'Use an ISO 8601 date, for example 2026-10-09 or 2026-10-09T15:00:00Z';
+
 function matchesFilter(name: string, filter?: string): boolean {
   return filter === undefined || filter === '' || name.toLowerCase().includes(filter.toLowerCase());
 }
@@ -394,8 +397,12 @@ async function executeOperation(
       } else if (placement !== 'afterbegin' && placement !== 'beforeend') {
         throw new NodeOperationError(
           this.getNode(),
-          'Before and After need a parent or sibling task ID',
-          { itemIndex: i },
+          "The selected 'Position' needs a 'Parent or Sibling Task ID'",
+          {
+            itemIndex: i,
+            description:
+              "Enter a task ID in 'Parent or Sibling Task ID', or set 'Position' to First Child or Last Child",
+          },
         );
       }
       const items = (await call('/createTask', { projectId, tasks: [task] }))
@@ -445,16 +452,18 @@ async function executeOperation(
         const timezone = String(options.timezone || this.getTimezone());
         const start = toTaskadeDate(param<string>('startDate'), allDay, timezone);
         if (start === undefined) {
-          throw new NodeOperationError(this.getNode(), 'Start Date is not a valid date', {
+          throw new NodeOperationError(this.getNode(), "The 'Start Date' value is not a valid date", {
             itemIndex: i,
+            description: DATE_HELP,
           });
         }
         const body: IDataObject = { ...target, start };
         if (options.endDate) {
           const end = toTaskadeDate(String(options.endDate), allDay, timezone);
           if (end === undefined) {
-            throw new NodeOperationError(this.getNode(), 'End Date is not a valid date', {
+            throw new NodeOperationError(this.getNode(), "The 'End Date' value is not a valid date", {
               itemIndex: i,
+              description: DATE_HELP,
             });
           }
           body.end = end;

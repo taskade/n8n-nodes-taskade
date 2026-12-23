@@ -98,7 +98,7 @@ jobs:
           # The publish job checked that the tag is v<package version>.
           version="${GITHUB_REF_NAME#v}"
           for _ in 1 2 3 4 5 6; do
-            output=$(npx --yes @n8n/scan-community-package@1.5.0 "n8n-nodes-taskade@${version}" 2>&1) || true
+            output=$(npx --yes @n8n/scan-community-package@1.8.1 "n8n-nodes-taskade@${version}" 2>&1) || true
             echo "${output}"
             if echo "${output}" | grep -q "has passed all security checks"; then exit 0; fi
             sleep 30

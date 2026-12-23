@@ -22,8 +22,9 @@ export function createContext(
   const staticData: IDataObject = {};
 
   const lookup = (name: string, fallback?: unknown) => {
-    const root = name.split('.')[0];
-    return root in params ? params[root] : fallback;
+    const [root, ...rest] = name.split('.');
+    const value = rest.reduce<unknown>((parent, key) => (parent as IDataObject | undefined)?.[key], params[root]);
+    return value === undefined ? fallback : value;
   };
 
   const context = {

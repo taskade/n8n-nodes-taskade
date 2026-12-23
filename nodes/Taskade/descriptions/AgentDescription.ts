@@ -12,11 +12,11 @@ export const agentOperations: INodeProperties[] = [
     noDataExpression: true,
     displayOptions: { show: { resource: ['agent'] } },
     options: [
-      { name: 'Add Project Knowledge', value: 'addKnowledgeProject', action: 'Add a project as agent knowledge', description: 'Add a project to the knowledge of an agent' },
-      { name: 'Generate', value: 'generate', action: 'Generate an agent', description: 'Create an agent from a plain-language description' },
-      { name: 'Get', value: 'get', action: 'Get an agent', description: 'Get an agent by ID' },
+      { name: 'Add Project Knowledge', value: 'addKnowledgeProject', action: 'Add project as agent knowledge', description: 'Add a project to the knowledge of an agent' },
+      { name: 'Generate', value: 'generate', action: 'Generate agent', description: 'Create an agent from a plain-language description' },
+      { name: 'Get', value: 'get', action: 'Get agent', description: 'Get an agent by ID' },
       { name: 'Get Many', value: 'getMany', action: 'Get many agents', description: 'List the agents in a workspace or folder' },
-      { name: 'Prompt', value: 'prompt', action: 'Prompt an agent', description: 'Send a prompt to an agent and return its answer' },
+      { name: 'Prompt', value: 'prompt', action: 'Prompt agent', description: 'Send a prompt to an agent and return its answer' },
     ],
     default: 'prompt',
   },
@@ -26,7 +26,7 @@ export const agentFields: INodeProperties[] = [
   spaceLocator(show(['generate', 'getMany', 'prompt'])),
   spaceLocator(show(['addKnowledgeProject', 'get']), {
     required: false,
-    description: 'Optional. Select a workspace or folder to list its agents in the Agent field.',
+    description: "Optional. Select a workspace or folder to list its agents in the 'Agent' field.",
   }),
   agentLocator(show(['addKnowledgeProject', 'get', 'prompt'])),
 

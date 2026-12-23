@@ -74,7 +74,7 @@ How it works:
 
 - When you activate the workflow, the node registers a signed webhook with `POST /webhooks`. When you deactivate it, the node deletes the webhook.
 - Taskade signs each delivery with `X-Taskade-Timestamp` and `X-Taskade-Signature-V2: sha256=<HMAC-SHA256 of "<timestamp>.<body>">`. The node rejects a delivery with a wrong signature, or one more than 5 minutes old, with HTTP 401. A captured delivery therefore cannot be replayed later.
-- **Workspace or Folder Names or IDs** limits the events to some workspaces or folders. A workspace does not include its folders, so select each folder too. Leave it empty to get events from everything you can access.
+- **Options > Workspace or Folder Names or IDs** limits the events to some workspaces or folders. A workspace does not include its folders, so select each folder too. Leave it empty to get events from everything you can access. A trigger from a version before 1.1.0 shows this field directly below **Trigger On** and keeps its filter.
 
 Requirements:
 
@@ -106,7 +106,7 @@ npm install
 npm run lint     # n8n-node lint (the n8n community node rules)
 npm test         # vitest, with a mocked Taskade API
 npm run build    # n8n-node build -> dist/
-npm run dev      # start a local n8n with this node loaded
+npm run dev      # start a local n8n with this node loaded (needs Docker or Podman)
 ```
 
 Run the n8n community package scanner before a release. It lints the source and the files that npm publishes, with the rules that n8n uses for verification:
