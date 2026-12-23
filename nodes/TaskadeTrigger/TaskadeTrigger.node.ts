@@ -3,6 +3,7 @@ import type {
   IDataObject,
   IHookFunctions,
   ILoadOptionsFunctions,
+  INodeProperties,
   INodePropertyOptions,
   INodeType,
   INodeTypeDescription,
@@ -49,13 +50,27 @@ function webhookPath(targetUrl: string): string {
   return `/webhooks/${encodeURIComponent(targetUrl)}`;
 }
 
+/**
+ * The workspace filter. Version 1 shows it as a top-level field, and version 1.1 shows it under
+ * Options. A saved workflow keeps its node version, so a version 1 trigger keeps its filter.
+ */
+const spaceIdsField: INodeProperties = {
+  displayName: 'Workspace or Folder Names or IDs',
+  name: 'spaceIds',
+  type: 'multiOptions',
+  typeOptions: { loadOptionsMethod: 'getSpaces' },
+  default: [],
+  description:
+    'Only fire for events in these workspaces or folders. A workspace does not include its folders, so select each folder too. Leave empty to fire for everything. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+};
+
 export class TaskadeTrigger implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'Taskade Trigger',
     name: 'taskadeTrigger',
     icon: { light: 'file:../../icons/taskade.svg', dark: 'file:../../icons/taskade.dark.svg' },
     group: ['trigger'],
-    version: 1,
+    version: [1, 1.1],
     subtitle: '={{$parameter["event"]}}',
     description: 'Starts the workflow when an event happens in Taskade',
     defaults: { name: 'Taskade Trigger' },
@@ -100,7 +115,7 @@ export class TaskadeTrigger implements INodeType {
         default: 'accessToken',
       },
       {
-        displayName: 'Event',
+        displayName: 'Trigger On',
         name: 'event',
         type: 'options',
         options: [
@@ -113,16 +128,16 @@ export class TaskadeTrigger implements INodeType {
         ],
         default: 'task.due',
         required: true,
-        description: 'The Taskade event that starts the workflow',
       },
+      { ...spaceIdsField, displayOptions: { show: { '@version': [1] } } },
       {
-        displayName: 'Workspace or Folder Names or IDs',
-        name: 'spaceIds',
-        type: 'multiOptions',
-        typeOptions: { loadOptionsMethod: 'getSpaces' },
-        default: [],
-        description:
-          'Only fire for events in these workspaces or folders. A workspace does not include its folders, so select each folder too. Leave empty to fire for everything. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+        displayName: 'Options',
+        name: 'options',
+        type: 'collection',
+        placeholder: 'Add Option',
+        default: {},
+        displayOptions: { show: { '@version': [{ _cnd: { gte: 1.1 } }] } },
+        options: [spaceIdsField],
       },
     ],
   };
@@ -165,7 +180,8 @@ export class TaskadeTrigger implements INodeType {
 
       async create(this: IHookFunctions): Promise<boolean> {
         const targetUrl = this.getNodeWebhookUrl('default') as string;
-        const spaceIds = this.getNodeParameter('spaceIds', []) as string[];
+        const spaceIdsPath = this.getNode().typeVersion >= 1.1 ? 'options.spaceIds' : 'spaceIds';
+        const spaceIds = this.getNodeParameter(spaceIdsPath, []) as string[];
         const response = await taskadeApiRequest.call(this, '/webhooks', {
           targetUrl,
           events: [this.getNodeParameter('event') as string],

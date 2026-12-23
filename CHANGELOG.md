@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- No change to an operation, a field name, a stored value or an output shape. A saved workflow runs as before.
+- Taskade Trigger: a new trigger is version 1.1, and shows the **Workspace or Folder Names or IDs** filter under **Options**. A saved trigger stays on version 1 and keeps the field and its value. The **Event** field now has the label **Trigger On**.
+- The names of the actions in the nodes panel have no articles, for example "Create task". The [n8n UX guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/ux-guidelines) ask for this.
+- Task > Set Date and Task > Create: the message for a wrong date or position names the field, and the description gives the next step.
+- The release checks run `@n8n/scan-community-package` 1.8.1 and `@n8n/node-cli` 1.7.4. Both report no warning.
+
 ## 1.0.3
 
 - No change to the behavior of the node.

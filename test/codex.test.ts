@@ -35,8 +35,8 @@ describe.each([
     expect(codex.node).toBe(`n8n-nodes-taskade.${description.name}`);
   });
 
-  it('has the node version of the node file', () => {
-    expect(Number(codex.nodeVersion)).toBe(description.version);
+  it('has the highest version of the node file', () => {
+    expect(Number(codex.nodeVersion)).toBe(Math.max(...[description.version].flat()));
   });
 
   it('uses only the categories that n8n lists', () => {

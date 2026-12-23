@@ -52,6 +52,31 @@ describe('webhook lifecycle', () => {
     expect(context.staticData.secret).toBe('whsec_abc');
   });
 
+  it('reads the workspace filter from Options on version 1.1, and sends no filter when it is empty', async () => {
+    const register = async (typeVersion: number, params: Record<string, unknown>) => {
+      const context = createContext(
+        { authentication: 'accessToken', event: 'task.due', ...params },
+        () => ({ ok: true, webhook: { id: TARGET }, secret: 'whsec_abc' }),
+        { getNode: () => ({ name: 'Taskade Trigger', typeVersion, parameters: {} }) },
+      );
+      await hooks.create.call(context as unknown as IHookFunctions);
+      return context.calls[0].body?.spaceIds;
+    };
+    expect(await register(1, { spaceIds: ['s1'] })).toEqual(['s1']);
+    expect(await register(1.1, { options: { spaceIds: ['s1', 's2'] } })).toEqual(['s1', 's2']);
+    expect(await register(1.1, { options: {} })).toEqual([]);
+  });
+
+  it('shows the workspace filter once in each version, under the same name', () => {
+    const { properties, version } = trigger.description;
+    expect(version).toEqual([1, 1.1]);
+    const legacy = properties.find((p) => p.name === 'spaceIds');
+    const options = properties.find((p) => p.name === 'options');
+    expect(legacy?.displayOptions?.show?.['@version']).toEqual([1]);
+    expect(options?.displayOptions?.show?.['@version']).toEqual([{ _cnd: { gte: 1.1 } }]);
+    expect(options?.options?.map((o) => o.name)).toEqual(['spaceIds']);
+  });
+
   it('reports an existing webhook only while the secret is known', async () => {
     const listed = () => ({ ok: true, items: [{ id: TARGET, url: TARGET }] });
     const withSecret = createContext({}, listed);

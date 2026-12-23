@@ -25,6 +25,8 @@ describe('Taskade node description', () => {
       expect(operation, value).toBeDefined();
       for (const option of operation?.options as Array<{ action?: string }>) {
         expect(option.action, value).toBeTruthy();
+        // The n8n UX guidelines omit articles in an action.
+        expect(option.action).not.toMatch(/\b(a|an|the)\b/i);
       }
     }
   });
@@ -268,7 +270,20 @@ describe('Taskade node operations map to Public API v2', () => {
   it('rejects Before or After without a relative task', async () => {
     await expect(
       run({ resource: 'task', operation: 'create', projectId: 'p1', content: 'x', contentType: 'text/plain', options: { placement: 'afterend' } }),
-    ).rejects.toThrow('need a parent or sibling task ID');
+    ).rejects.toThrow("needs a 'Parent or Sibling Task ID'");
+  });
+
+  it('names the date field and gives the next step when a date is not valid', async () => {
+    const setDate = (startDate: string, dateOptions: IDataObject) =>
+      run({ resource: 'task', operation: 'setDate', projectId: 'p1', taskId: 't1', startDate, dateOptions });
+    await expect(setDate('next week', {})).rejects.toMatchObject({
+      message: "The 'Start Date' value is not a valid date",
+      description: expect.stringContaining('2026-10-09T15:00:00Z'),
+    });
+    await expect(setDate('2026-10-09', { endDate: 'later' })).rejects.toMatchObject({
+      message: "The 'End Date' value is not a valid date",
+      description: expect.stringContaining('2026-10-09T15:00:00Z'),
+    });
   });
 });
 

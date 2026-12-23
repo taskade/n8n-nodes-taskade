@@ -1,6 +1,6 @@
 {
   "node": "n8n-nodes-taskade.taskadeTrigger",
-  "nodeVersion": "1.0",
+  "nodeVersion": "1.1",
   "codexVersion": "1.0",
   "categories": ["Productivity"],
   "alias": ["task", "project", "comment", "webhook", "due date"],
