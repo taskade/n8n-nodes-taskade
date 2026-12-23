@@ -130,7 +130,11 @@ The workflow publishes only when the tagged commit is on `main` and the tag equa
 ## Resources
 
 - [Taskade Public API v2 reference](https://www.taskade.com/api/documentation/v2)
-- [Taskade MCP server](https://github.com/taskade/mcp), for AI clients that speak the Model Context Protocol
+- [Taskade MCP server](https://github.com/taskade/mcp), for AI clients that speak the Model Context Protocol. The hosted server is `https://www.taskade.com/mcp`, and it works on every Taskade plan, Free included. The [MCP docs](https://www.taskade.com/docs/mcp) have the setup for each client.
+- [Taskade CLI](https://github.com/taskade/cli): from a terminal, `npx @taskade/cli plug` lists your AI clients and the command to connect each one to the hosted server
+- [Taskade agent skills](https://github.com/taskade/skills): `npx skills add taskade/skills`
+- [Taskade app kit template](https://github.com/taskade/app-kit-template): a GitHub template for a Taskade Genesis app kit
+- [Taskade developer docs](https://www.taskade.com/docs)
 - [Taskade help center](https://help.taskade.com/en/)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes)
 
