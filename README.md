@@ -10,7 +10,7 @@ The official [Taskade](https://www.taskade.com) node for [n8n](https://n8n.io). 
 
 ## Installation
 
-n8n has two kinds of community nodes: verified and unverified. This node is unverified today, and its verification by n8n is in work.
+n8n has two kinds of community nodes: verified and unverified. This node is unverified today, and its verification by n8n is underway.
 
 ### Self-hosted n8n
 
