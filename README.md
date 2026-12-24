@@ -10,8 +10,25 @@ The official [Taskade](https://www.taskade.com) node for [n8n](https://n8n.io). 
 
 ## Installation
 
-- **n8n Cloud and self-hosted, verified node:** open the nodes panel, search for **Taskade**, and install it. (This is available after n8n approves the node.)
-- **Self-hosted, community node:** go to **Settings > Community Nodes > Install**, and enter `n8n-nodes-taskade`. Refer to the [n8n community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management).
+n8n has two kinds of community nodes: verified and unverified. This node is unverified today, and its verification by n8n is in work.
+
+### Self-hosted n8n
+
+You need the Owner or Admin role.
+
+1. On n8n 3, set the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n. Without it, n8n 3 refuses the node: "Package n8n-nodes-taskade is not vetted for installation". n8n 2 allows unverified nodes by default.
+2. Go to **Instance settings > Community nodes** and select **Install**.
+3. Enter `n8n-nodes-taskade`, agree to the risks, and select **Install**.
+
+Keep the variable set. Without it, n8n 3 also does not load an unverified node that you installed before. The variable allows every unverified node on npm, not only this one.
+
+If your n8n runs in queue mode, install the node [from the command line](https://docs.n8n.io/integrations/community-nodes/installation-and-management/manual-installation). For more, refer to the [n8n community nodes guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management) and the [n8n environment variables for nodes](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/nodes).
+
+### n8n Cloud
+
+n8n Cloud does not install an unverified node, so you cannot install this node there today. Use the [n8n recipe](https://github.com/taskade/integrations/blob/master/recipes/n8n.md) instead. It connects Taskade with the built-in n8n nodes.
+
+After n8n verifies the node, you can search for **Taskade** in the nodes panel and install it there, on n8n Cloud and on self-hosted n8n.
 
 ## Credentials
 
