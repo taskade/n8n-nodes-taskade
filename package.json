@@ -62,7 +62,7 @@
     "@n8n/node-cli": "1.7.4",
     "eslint": "9.29.0",
     "n8n-workflow": "2.49.1",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vitest": "^4.1.12"
   },
   "peerDependencies": {
